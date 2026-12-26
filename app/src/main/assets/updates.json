@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "1.12.3",
+   "changes": {
+    "ru": [
+     "Поле поиска в интернете теперь заканчивается сразу после крестика очистки, а зелёная кнопка поиска вынесена за его пределы и расположена справа.",
+     "В разделе «Профиль → О приложении» добавлена кнопка «Проверить обновления». Она вручную запускает проверку GitHub Releases и показывает окно обновления или сообщает, что установлена последняя версия (либо нет соединения)."
+    ],
+    "en": [
+     "The internet search input now ends right after the clear button, and the green search button is placed outside the field to its right.",
+     "Profile → About now has a Check for updates button. It checks GitHub Releases manually and opens the update dialog or reports that the latest version is installed (or that the network is unavailable)."
+    ],
+    "uk": [
+     "Поле пошуку в інтернеті тепер закінчується одразу після хрестика очищення, а зелену кнопку пошуку винесено за його межі праворуч.",
+     "У розділі «Профіль → Про застосунок» додано кнопку «Перевірити оновлення». Вона вручну перевіряє GitHub Releases і показує вікно оновлення або повідомляє, що встановлено останню версію (або немає з'єднання)."
+    ]
+   }
+  },
+  {
    "version": "1.12.2",
    "changes": {
     "ru": [

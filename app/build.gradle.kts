@@ -16,8 +16,8 @@ android {
         applicationId = "ru.chitatelsky.dnevnik"
         minSdk = 26
         targetSdk = 35
-        versionCode = 32
-        versionName = "1.12.2"
+        versionCode = 33
+        versionName = "1.12.3"
         buildConfigField("String", "UPDATE_MANIFEST_URL", "\"$updateManifestUrl\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

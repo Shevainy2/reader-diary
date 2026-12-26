@@ -618,5 +618,10 @@
  "Обновление подписано другим ключом и не может быть установлено поверх текущей версии.": "The update is signed with a different key and cannot be installed over the current version.",
  "Не удалось сохранить файл обновления. Проверьте свободное место.": "Could not save the update file. Check the available storage space.",
  "Не удалось открыть системное окно установки.": "Could not open the system installer window.",
- "Очистить поиск": "Clear search"
+ "Очистить поиск": "Clear search",
+ "Проверить обновления": "Check for updates",
+ "Проверяем обновления…": "Checking for updates…",
+ "Проверить наличие новой версии в GitHub Releases": "Check for a newer version on GitHub Releases",
+ "Установлена последняя версия приложения.": "You have the latest version of the app.",
+ "Не удалось проверить обновления. Проверьте подключение к интернету и повторите попытку.": "Could not check for updates. Check your internet connection and try again."
 }

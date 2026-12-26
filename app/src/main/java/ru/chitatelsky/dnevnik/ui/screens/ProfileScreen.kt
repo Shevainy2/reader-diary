@@ -41,6 +41,7 @@ import androidx.compose.material.icons.rounded.LibraryBooks
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material3.AlertDialog
@@ -90,6 +91,7 @@ import ru.chitatelsky.dnevnik.ui.theme.DiaryTheme
 import ru.chitatelsky.dnevnik.ui.theme.Lora
 import ru.chitatelsky.dnevnik.ui.theme.Manrope
 import ru.chitatelsky.dnevnik.ui.viewmodels.AppViewModel
+import ru.chitatelsky.dnevnik.ui.viewmodels.AppUpdateViewModel
 import ru.chitatelsky.dnevnik.ui.viewmodels.ProfileUiState
 import ru.chitatelsky.dnevnik.ui.viewmodels.ProfileViewModel
 
@@ -104,12 +106,15 @@ fun ProfileScreen(
     onBackground: () -> Unit,
     onFavorites: () -> Unit,
     onUpdateHistory: () -> Unit,
+    updateViewModel: AppUpdateViewModel,
     profileViewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val p = DiaryTheme.palette
     val settings by appViewModel.settings.collectAsStateWithLifecycle()
     val stats by profileViewModel.state.collectAsStateWithLifecycle()
     val avatarMessage by appViewModel.avatarMessage.collectAsStateWithLifecycle()
+    val checkingUpdates by updateViewModel.manualChecking.collectAsStateWithLifecycle()
+    val updateMessage by updateViewModel.manualMessage.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
     val i18nContext = context
@@ -126,6 +131,12 @@ fun ProfileScreen(
         avatarMessage?.let {
             showLocalizedMessage(it)
             appViewModel.consumeAvatarMessage()
+        }
+    }
+    LaunchedEffect(updateMessage) {
+        updateMessage?.let {
+            showLocalizedMessage(it)
+            updateViewModel.consumeManualMessage()
         }
     }
 
@@ -314,7 +325,16 @@ fun ProfileScreen(
             item { ProfileSectionLabel("О приложении") }
             item {
                 DiaryCard(shape = RoundedCornerShape(22.dp), contentPadding = PaddingValues(horizontal = 14.dp, vertical = 3.dp)) {
-                    ProfileMenuRow(Icons.Rounded.History, "История обновлений", "Что нового в приложении", onClick = onUpdateHistory)
+                    Column {
+                        ProfileMenuRow(
+                            Icons.Rounded.Refresh,
+                            "Проверить обновления",
+                            if (checkingUpdates) "Проверяем обновления…" else "Проверить наличие новой версии в GitHub Releases",
+                            onClick = { if (!checkingUpdates) updateViewModel.checkManually() },
+                        )
+                        HorizontalDivider(color = p.divider)
+                        ProfileMenuRow(Icons.Rounded.History, "История обновлений", "Что нового в приложении", onClick = onUpdateHistory)
+                    }
                 }
             }
             item {

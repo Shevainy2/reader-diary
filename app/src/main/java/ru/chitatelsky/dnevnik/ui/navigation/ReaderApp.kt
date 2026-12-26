@@ -71,6 +71,7 @@ import ru.chitatelsky.dnevnik.ui.screens.WhatsNewDialog
 import ru.chitatelsky.dnevnik.ui.theme.DiaryTheme
 import ru.chitatelsky.dnevnik.ui.theme.ReaderDiaryTheme
 import ru.chitatelsky.dnevnik.ui.viewmodels.AppViewModel
+import ru.chitatelsky.dnevnik.ui.viewmodels.AppUpdateViewModel
 import ru.chitatelsky.dnevnik.ui.viewmodels.HomeViewModel
 import ru.chitatelsky.dnevnik.ui.viewmodels.LibraryViewModel
 import ru.chitatelsky.dnevnik.ui.viewmodels.ShareDestination
@@ -88,6 +89,7 @@ fun ReaderDiaryApp() {
     val importViewModel: ImportViewModel = hiltViewModel()
     val libraryViewModel: LibraryViewModel = hiltViewModel()
     val shareViewModel: ShareViewModel = hiltViewModel()
+    val updateViewModel: AppUpdateViewModel = hiltViewModel()
     val settings by appViewModel.settings.collectAsStateWithLifecycle()
     val today by rememberTodayDate()
     val whatsNewVersion by appViewModel.whatsNewVersion.collectAsStateWithLifecycle()
@@ -239,6 +241,7 @@ fun ReaderDiaryApp() {
                         onBackground = { navController.navigate(Routes.HOME_BACKGROUND) },
                         onFavorites = { libraryViewModel.showFavorites(); navigateTab(Routes.LIBRARY) },
                         onUpdateHistory = { navController.navigate(Routes.UPDATE_HISTORY) },
+                        updateViewModel = updateViewModel,
                     )
                 }
                 composable(
@@ -383,6 +386,6 @@ fun ReaderDiaryApp() {
                 },
             )
         }
-        AppUpdateHost()
+        AppUpdateHost(updateViewModel)
     }
 }

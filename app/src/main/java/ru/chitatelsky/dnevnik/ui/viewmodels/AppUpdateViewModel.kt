@@ -33,6 +33,10 @@ class AppUpdateViewModel @Inject constructor(
 ) : ViewModel() {
     private val _state = MutableStateFlow(AppUpdateUiState())
     val state: StateFlow<AppUpdateUiState> = _state.asStateFlow()
+    private val _manualChecking = MutableStateFlow(false)
+    val manualChecking: StateFlow<Boolean> = _manualChecking.asStateFlow()
+    private val _manualMessage = MutableStateFlow<String?>(null)
+    val manualMessage: StateFlow<String?> = _manualMessage.asStateFlow()
 
     private var lastCheckAt: Long? = null
     private var dismissedVersion: Int? = null
@@ -91,6 +95,44 @@ class AppUpdateViewModel @Inject constructor(
         }
         dismissedVersion = info.versionCode
         _state.value = AppUpdateUiState()
+    }
+
+    /** Explicit check from Profile → About: reports both "no update" and network failures. */
+    fun checkManually() {
+        if (_manualChecking.value || _state.value.info != null) return
+        _manualChecking.value = true
+        _manualMessage.value = null
+        checkJob?.cancel()
+        checkJob = viewModelScope.launch {
+            try {
+                val info = updater.checkForUpdate()
+                if (info == null) {
+                    _manualMessage.value = "Установлена последняя версия приложения."
+                    return@launch
+                }
+                dismissedVersion = null
+                val cached = try {
+                    updater.cachedUpdateFile(info) != null
+                } catch (e: Throwable) {
+                    false
+                }
+                _state.value = AppUpdateUiState(
+                    phase = if (cached) AppUpdatePhase.READY else AppUpdatePhase.AVAILABLE,
+                    info = info,
+                    progress = if (cached) 100 else 0,
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                _manualMessage.value = "Не удалось проверить обновления. Проверьте подключение к интернету и повторите попытку."
+            } finally {
+                _manualChecking.value = false
+            }
+        }
+    }
+
+    fun consumeManualMessage() {
+        _manualMessage.value = null
     }
 
     fun download() {

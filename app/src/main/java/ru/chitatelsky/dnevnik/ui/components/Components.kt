@@ -359,6 +359,7 @@ fun DiaryTextField(
     keyboardType: KeyboardType = KeyboardType.Text,
     errorText: String? = null,
     leadingIcon: ImageVector? = null,
+    trailingIcon: (@Composable () -> Unit)? = null,
     enabled: Boolean = true,
 ) {
     val p = DiaryTheme.palette
@@ -374,6 +375,7 @@ fun DiaryTextField(
         textStyle = MaterialTheme.typography.bodyLarge.copy(color = p.ink),
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
         leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null, tint = p.green) } },
+        trailingIcon = trailingIcon,
         isError = errorText != null,
         supportingText = errorText?.let { { Text(it, color = p.danger, fontSize = 11.sp) } },
         shape = RoundedCornerShape(14.dp),

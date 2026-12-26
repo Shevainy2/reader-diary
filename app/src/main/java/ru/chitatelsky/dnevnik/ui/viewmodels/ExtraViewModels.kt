@@ -219,6 +219,12 @@ class OnlineSearchViewModel @Inject constructor(
 
     fun setQuery(value: String) { _state.update { it.copy(query = value.take(500), message = null) } }
 
+    fun clearQuery() {
+        searchJob?.cancel()
+        searchJob = null
+        _state.value = OnlineSearchState()
+    }
+
     fun chooseExample(query: String) {
         _state.update { it.copy(query = query) }
         search()

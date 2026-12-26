@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "1.12.2",
+   "changes": {
+    "ru": [
+     "В поле поиска в интернете добавлена кнопка очистки: крестик очищает запрос, прерывает текущий поиск и убирает результаты.",
+     "Иконка поиска теперь расположена справа внутри поля ввода и выровнена по нему; во время поиска на её месте показывается круговой индикатор."
+    ],
+    "en": [
+     "Added a clear button to the internet search field: the X clears the query, cancels the current search and removes the results.",
+     "The search icon is now positioned on the right inside the input field and aligned with it; a circular progress indicator replaces it while searching."
+    ],
+    "uk": [
+     "У поле пошуку в інтернеті додано кнопку очищення: хрестик очищає запит, перериває поточний пошук і прибирає результати.",
+     "Іконку пошуку тепер розташовано праворуч усередині поля введення й вирівняно по ньому; під час пошуку на її місці показується круговий індикатор."
+    ]
+   }
+  },
+  {
    "version": "1.12.1",
    "changes": {
     "ru": [

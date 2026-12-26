@@ -617,5 +617,6 @@
  "Загруженный файл не является корректным APK этого приложения.": "The downloaded file is not a valid APK of this app.",
  "Обновление подписано другим ключом и не может быть установлено поверх текущей версии.": "The update is signed with a different key and cannot be installed over the current version.",
  "Не удалось сохранить файл обновления. Проверьте свободное место.": "Could not save the update file. Check the available storage space.",
- "Не удалось открыть системное окно установки.": "Could not open the system installer window."
+ "Не удалось открыть системное окно установки.": "Could not open the system installer window.",
+ "Очистить поиск": "Clear search"
 }

@@ -23,11 +23,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.CircularProgressIndicator
 import ru.chitatelsky.dnevnik.ui.i18n.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import ru.chitatelsky.dnevnik.ui.i18n.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -78,25 +78,32 @@ fun OnlineSearchScreen(
             subtitle = if (viewModel.bookId > 0) "Найдём недостающие сведения, не меняя ручные правки" else "Публичные каталоги • только открытые данные",
             onBack = onBack,
         )
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            DiaryTextField(
-                value = state.query,
-                onValueChange = viewModel::setQuery,
-                label = "",
-                placeholder = "Название, автор, ISBN или ссылка…",
-                leadingIcon = Icons.Rounded.Search,
-                modifier = Modifier.weight(1f),
-            )
-            Surface(
-                shape = CircleShape, color = p.green,
-                modifier = Modifier.size(50.dp).clip(CircleShape).clickable(enabled = !state.loading) { viewModel.search() },
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    if (state.loading) CircularProgressIndicator(Modifier.size(22.dp), color = p.onGreen, strokeWidth = 2.dp)
-                    else Icon(Icons.Rounded.Search, "Искать", tint = p.onGreen, modifier = Modifier.size(23.dp))
+        DiaryTextField(
+            value = state.query,
+            onValueChange = viewModel::setQuery,
+            label = "",
+            placeholder = "Название, автор, ISBN или ссылка…",
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+            trailingIcon = {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    if (state.query.isNotEmpty()) {
+                        Box(
+                            Modifier.size(36.dp).clip(CircleShape).clickable { viewModel.clearQuery() },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(Icons.Rounded.Close, "Очистить поиск", tint = p.inkSoft, modifier = Modifier.size(19.dp))
+                        }
+                    }
+                    Box(
+                        Modifier.size(40.dp).clip(CircleShape).background(p.green).clickable(enabled = !state.loading) { viewModel.search() },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (state.loading) CircularProgressIndicator(Modifier.size(22.dp), color = p.onGreen, strokeWidth = 2.dp)
+                        else Icon(Icons.Rounded.Search, "Искать", tint = p.onGreen, modifier = Modifier.size(23.dp))
+                    }
                 }
-            }
-        }
+            },
+        )
         LazyColumn(Modifier.fillMaxWidth().weight(1f), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (!state.searched && !state.loading) {
                 item {

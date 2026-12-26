@@ -1,0 +1,27 @@
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Personal reading data, local backups, generated binaries and design sources.
+# These must never be pushed to the public source repository.
+fb2/
+artifacts/
+dist/
+design-concepts/
+prompt.md
+Designer.png
+
+# Signing material and local credentials.
+signing/
+*.jks
+*.keystore
+keystore.properties
+
+# Local Android/Gradle state.
+.kotlin/
+.android/

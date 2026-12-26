@@ -1,0 +1,553 @@
+{
+ "versions": [
+  {
+   "version": "1.12.0",
+   "changes": {
+    "ru": [
+     "Добавлена проверка обновлений через GitHub Releases. При запуске приложение читает update.json из последнего релиза и показывает окно с версией, описанием и размером обновления.",
+     "Кнопка «Обновить» скачивает APK с прогрессом. Перед установкой проверяются SHA-256, имя пакета, versionCode и подпись; затем открывается системное окно установки.",
+     "Обязательное обновление (required или minSupportedVersionCode) нельзя отложить. Для установки один раз разрешите установку из этого источника. Без сети проверка проходит тихо и не мешает работе."
+    ],
+    "en": [
+     "Added updates via GitHub Releases. On launch the app reads update.json from the latest release and shows a dialog with the version, release notes and size.",
+     "The Update button downloads the APK with progress. Before installing, the app verifies SHA-256, package name, versionCode and signature, then opens the system installer.",
+     "Mandatory updates (required or minSupportedVersionCode) cannot be postponed. Allow installation from this source once. Without a network the check is silent and does not block the app."
+    ],
+    "uk": [
+     "Додано перевірку оновлень через GitHub Releases. Під час запуску застосунок читає update.json останнього релізу та показує вікно з версією, описом і розміром оновлення.",
+     "Кнопка «Оновити» завантажує APK із прогресом. Перед встановленням перевіряються SHA-256, назва пакета, versionCode та підпис; потім відкривається системне вікно встановлення.",
+     "Обов'язкове оновлення (required або minSupportedVersionCode) не можна відкласти. Для встановлення один раз дозвольте встановлення з цього джерела. Без мережі перевірка проходить тихо й не заважає роботі."
+    ]
+   }
+  },
+  {
+   "version": "1.11.5",
+   "changes": {
+    "ru": [
+     "Версия формата резервных копий повышена до 2. Старые версии приложения теперь не пытаются восстановить копию с новыми значениями и сообщают, что она создана более новой версией.",
+     "При попытке открыть копию из более нового приложения показывается: «Резервная копия создана более новой версией приложения. Обновите приложение и повторите восстановление.». Копии версии 1 по-прежнему поддерживаются.",
+     "Обновите приложение на обоих устройствах до версии 1.11.5, чтобы переносить резервные копии между ними."
+    ],
+    "en": [
+     "The backup format version is now 2. Older app versions no longer try to restore a copy with new values and report that it was created by a newer version.",
+     "Opening a backup from a newer app version now shows: This backup was created by a newer version of the app. Update the app and try restoring again. Version 1 backups are still supported.",
+     "Update the app to 1.11.5 on both devices to transfer backups between them."
+    ],
+    "uk": [
+     "Версію формату резервних копій підвищено до 2. Старі версії застосунку тепер не намагаються відновити копію з новими значеннями й повідомляють, що її створено новішою версією.",
+     "Під час відкриття копії з новішої версії застосунку показується: «Резервну копію створено новішою версією застосунку. Оновіть застосунок і повторіть відновлення.». Копії версії 1 і надалі підтримуються.",
+     "Оновіть застосунок на обох пристроях до версії 1.11.5, щоб переносити резервні копії між ними."
+    ]
+   }
+  },
+  {
+   "version": "1.11.4",
+   "changes": {
+    "ru": [
+     "Восстановление из ZIP теперь показывает модальное окно прогресса «Обрабатываем файл…» независимо от прокрутки экрана. Копия с обложками может восстанавливаться до минуты — дождитесь сообщения об успехе.",
+     "Во время обработки окно нельзя случайно закрыть кнопкой «Назад» или нажатием снаружи, поэтому восстановление не прервётся. Если оно прервалось, данные останутся в прежнем состоянии."
+    ],
+    "en": [
+     "ZIP restore now shows a modal progress dialog regardless of the screen scroll position. A backup with covers may take up to a minute — wait for the success message.",
+     "The dialog cannot be dismissed accidentally with Back or by tapping outside, so the restore will not be interrupted. If the operation is interrupted, your data stays as it was."
+    ],
+    "uk": [
+     "Відновлення із ZIP тепер показує модальне вікно прогресу незалежно від прокрутки екрана. Копія з обкладинками може відновлюватися до хвилини — дочекайтеся повідомлення про успіх.",
+     "Під час обробки вікно не можна випадково закрити кнопкою «Назад» або натисканням зовні, тому відновлення не перерветься. Якщо його перервано, дані залишаться в попередньому стані."
+    ]
+   }
+  },
+  {
+   "version": "1.11.3",
+   "changes": {
+    "ru": [
+     "Исправлено сохранение обложки в сценарии «Обновить из интернета → Сохранить»: подтверждённые в предпросмотре данные теперь применяются целиком, даже если обложка или другое поле ранее были защищены ручной правкой.",
+     "В карточках поиска в интернете убраны нижние подписи «Полные данные • открыть предпросмотр» и «Выбрать →»; вся карточка по-прежнему нажимается.",
+     "Во время загрузки страницы на обложке показывается круговой индикатор."
+    ],
+    "en": [
+     "Fixed cover saving in the Update from the internet → Save flow: data confirmed in the preview is now applied in full, even if the cover or another field had previously been protected by a manual edit.",
+     "Removed the bottom captions Full data • open preview and Select → from internet search cards; the whole card remains clickable.",
+     "A circular progress indicator is shown over the cover while its page is loading."
+    ],
+    "uk": [
+     "Виправлено збереження обкладинки у сценарії «Оновити з інтернету → Зберегти»: підтверджені в попередньому перегляді дані тепер застосовуються повністю, навіть якщо обкладинка або інше поле раніше були захищені ручною правкою.",
+     "У картках пошуку в інтернеті прибрано нижні підписи «Повні дані • відкрити попередній перегляд» і «Вибрати →»; уся картка, як і раніше, натискається.",
+     "Під час завантаження сторінки на обкладинці показується круговий індикатор."
+    ]
+   }
+  },
+  {
+   "version": "1.11.2",
+   "changes": {
+    "ru": [
+     "Теперь избранные книги легко найти в библиотеке: рядом со статусами появилась вкладка «Избранное (N)» с количеством отмеченных книг.",
+     "В разделе «Профиль → Библиотека» добавлен пункт «Избранные книги», который сразу открывает этот список.",
+     "Избранное также доступно в окне фильтров; внутри избранного работают поиск и сортировка."
+    ],
+    "en": [
+     "Favorite books are now easy to find in the library: a Favorites (N) tab with the number of marked books appears next to the statuses.",
+     "A Favorite books item in Profile → Library opens this list directly.",
+     "Favorites are also available in the filter sheet; search and sorting work inside the favorites list."
+    ],
+    "uk": [
+     "Тепер вибрані книги легко знайти в бібліотеці: поруч зі статусами з'явилася вкладка «Вибране (N)» з кількістю позначених книг.",
+     "У розділі «Профіль → Бібліотека» додано пункт «Вибрані книги», який одразу відкриває цей список.",
+     "Вибране також доступне у вікні фільтрів; усередині вибраного працюють пошук і сортування."
+    ]
+   }
+  },
+  {
+   "version": "1.11.1",
+   "changes": {
+    "ru": [
+     "В формате книги появился вариант «Аудиокнига».",
+     "Его можно выбрать при редактировании книги и в фильтре библиотеки; формат также экспортируется в CSV и делится в тексте с учётом языка приложения."
+    ],
+    "en": [
+     "Added Audiobook to the book formats.",
+     "Choose it when editing a book or in the library filter; it is also exported to CSV and included in shared text in the app language."
+    ],
+    "uk": [
+     "У форматі книги з'явився варіант «Аудіокнига».",
+     "Його можна вибрати під час редагування книги та у фільтрі бібліотеки; формат також експортується в CSV і додається до тексту поділитися мовою застосунку."
+    ]
+   }
+  },
+  {
+   "version": "1.11.0",
+   "changes": {
+    "ru": [
+     "Добавлен новый источник метаданных — Fantasy Worlds (fantasy-worlds.org).",
+     "Поиск работает по названию, автору и ISBN; из публичной карточки подтягиваются название, авторы, аннотация, серия и номер, год, язык, ISBN, теги и обложка.",
+     "Источник включён по умолчанию и доступен в «Профиль → Источники метаданных» с настройкой приоритета; существующие пользователи получат его автоматически. Прямые ссылки fantasy-worlds.org также поддерживаются."
+    ],
+    "en": [
+     "Added a new metadata source — Fantasy Worlds (fantasy-worlds.org).",
+     "Search works by title, author and ISBN; the public book page provides title, authors, annotation, series and number, year, language, ISBN, tags and cover.",
+     "The source is enabled by default and available in Profile → Metadata sources with priority settings; existing users receive it automatically. Direct fantasy-worlds.org links are supported too."
+    ],
+    "uk": [
+     "Додано нове джерело метаданих — Fantasy Worlds (fantasy-worlds.org).",
+     "Пошук працює за назвою, автором та ISBN; із публічної картки підтягуються назва, автори, анотація, серія та номер, рік, мова, ISBN, теги й обкладинка.",
+     "Джерело ввімкнено вже за замовчуванням і доступне в «Профіль → Джерела метаданих» із налаштуванням пріоритету; наявні користувачі отримають його автоматично. Прямі посилання fantasy-worlds.org також підтримуються."
+    ]
+   }
+  },
+  {
+   "version": "1.10.2",
+   "changes": {
+    "ru": [
+     "Жанры в карточке книги стали компактнее: шрифт уменьшен до 10,5 sp, отступы внутри плашек — меньше.",
+     "Длинное название жанра теперь переносится внутри плашки на следующую строку, а не обрезается."
+    ],
+    "en": [
+     "Genres on the book card are now more compact: the font is 10.5 sp and padding inside the tags is smaller.",
+     "A long genre name now wraps inside its tag onto the next line instead of being clipped."
+    ],
+    "uk": [
+     "Жанри в картці книги стали компактнішими: шрифт зменшено до 10,5 sp, відступи всередині плашок — менші.",
+     "Довгу назву жанру тепер переносить усередині плашки на наступний рядок, а не обрізає."
+    ]
+   }
+  },
+  {
+   "version": "1.10.1",
+   "changes": {
+    "ru": [
+     "На экране книжной серии убран обрезанный третий чип справа от «Прочитано» — остались только «В библиотеке» и «Прочитано».",
+     "В списке книг серии номер тома больше не показывается плашкой слева от обложки: он перенесён в текст карточки рядом с автором.",
+     "Количество книг серии теперь показано справа от заголовка «ТОМЫ В БИБЛИОТЕКЕ»."
+    ],
+    "en": [
+     "On the book series screen the clipped third chip to the right of Read has been removed — only In library and Read remain.",
+     "In the series book list, the volume number is no longer shown in a badge to the left of the cover: it moved into the card text next to the author.",
+     "The number of books in the series is now shown to the right of the LIBRARY VOLUMES heading."
+    ],
+    "uk": [
+     "На екрані книжкової серії прибрано обрізаний третій чіп праворуч від «Прочитано» — залишилися лише «У бібліотеці» та «Прочитано».",
+     "У списку книг серії номер тому більше не показується плашкою ліворуч від обкладинки: його перенесено в текст картки поруч із автором.",
+     "Кількість книг серії тепер показано праворуч від заголовка «ТОМИ В БІБЛІОТЕЦІ»."
+    ]
+   }
+  },
+  {
+   "version": "1.10.0",
+   "changes": {
+    "ru": [
+     "В карточке книги авторы и серия стали ссылками: нажатие на имя автора открывает список его книг, нажатие на серию — список книг серии.",
+     "В списке автора показаны количество книг в библиотеке, прочитанные книги и прогресс; можно открыть карточку любой книги.",
+     "Списки строятся по вашей библиотеке."
+    ],
+    "en": [
+     "Authors and the series in the book card are now links: tap an author to see their books, or tap the series to see all books in that series.",
+     "The author screen shows the number of books in the library, read books and progress; any book can be opened from the list.",
+     "Lists are built from your library."
+    ],
+    "uk": [
+     "Автори й серія в картці книги стали посиланнями: натискання на ім'я автора відкриває список його книг, натискання на серію — список книг серії.",
+     "У списку автора показано кількість книг у бібліотеці, прочитані книги та прогрес; можна відкрити картку будь-якої книги.",
+     "Списки будуються за вашою бібліотекою."
+    ]
+   }
+  },
+  {
+   "version": "1.9.0",
+   "changes": {
+    "ru": [
+     "В карточке книги теперь можно нажать на обложку — она откроется на весь экран.",
+     "Обложка увеличивается с короткой анимацией; закрыть просмотр можно крестиком, нажатием в любом месте или кнопкой «Назад»."
+    ],
+    "en": [
+     "On the book card you can now tap the cover to open it fullscreen.",
+     "The cover expands with a short animation; close it with the cross, a tap anywhere, or the Back button."
+    ],
+    "uk": [
+     "У картці книги тепер можна натиснути на обкладинку — вона відкриється на весь екран.",
+     "Обкладинка збільшується з короткою анімацією; закрити перегляд можна хрестиком, натисканням у будь-якому місці або кнопкою «Назад»."
+    ]
+   }
+  },
+  {
+   "version": "1.8.2",
+   "changes": {
+    "ru": [
+     "Вернули предыдущий вариант оформления главного экрана: снова используются семь фонов из первого набора.",
+     "Заголовок и иконки вновь расположены поверх сцены, как в версии 1.8.0. Ручной выбор и автоматическая смена по праздникам сохранены."
+    ],
+    "en": [
+     "Restored the previous home-screen look: the seven backgrounds from the first set are used again.",
+     "The title and icons are back over the scene, as in version 1.8.0. Manual selection and automatic holiday switching are preserved."
+    ],
+    "uk": [
+     "Повернули попередній варіант оформлення головного екрана: знову використовуються сім фонів із першого набору.",
+     "Заголовок і іконки знову розташовані поверх сцени, як у версії 1.8.0. Ручний вибір і автоматична зміна за святами збережені."
+    ]
+   }
+  },
+  {
+   "version": "1.8.1",
+   "changes": {
+    "ru": [
+     "Обновлены фоновые сцены главного экрана: теперь используются новые рисунки из присланного набора.",
+     "Фоны показываются целиком по ширине экрана, без сильной обрезки по краям; шапка подстраивает высоту под пропорции каждой сцены.",
+     "Ручной выбор и автоматическая смена по праздникам сохранены."
+    ],
+    "en": [
+     "The home-screen background scenes have been replaced with the new artwork from the supplied set.",
+     "Backgrounds now fit the full screen width without heavy side cropping; the header adapts its height to each scene's proportions.",
+     "Manual selection and automatic holiday switching are unchanged."
+    ],
+    "uk": [
+     "Оновлено фонові сцени головного екрана: тепер використовуються нові малюнки з надісланого набору.",
+     "Фони показуються повністю за шириною екрана, без сильного обрізання з боків; шапка підлаштовує висоту під пропорції кожної сцени.",
+     "Ручний вибір і автоматична зміна за святами збережені."
+    ]
+   }
+  },
+  {
+   "version": "1.8.0",
+   "changes": {
+    "ru": [
+     "Главный экран теперь можно оформить одним из семи фонов: повседневный, Новый год и Рождество, День влюблённых, 8 Марта, Пасха, День знаний и Хэллоуин.",
+     "Фон выбирается вручную: Профиль → Оформление → Фон главного экрана.",
+     "Добавлен автоматический режим: праздничный фон включается за 7 дней до праздника и сменяется повседневным на следующий день после него. Для Пасхи дата каждый год рассчитывается автоматически."
+    ],
+    "en": [
+     "The home screen can now use one of seven selected backgrounds: Everyday, New Year / Christmas, Valentine's Day, 8 March, Easter, Knowledge Day and Halloween.",
+     "Choose a background manually: Profile → Appearance → Home screen background.",
+     "Automatic mode added: a holiday background turns on 7 days before the holiday and switches back to Everyday the next day. Easter is calculated automatically for each year."
+    ],
+    "uk": [
+     "Головний екран тепер можна оформити одним із семи запропонованих фонів: повсякденний, Новий рік і Різдво, День закоханих, 8 березня, Великдень, День знань і Хелловін.",
+     "Фон можна вибрати вручну: Профіль → Оформлення → Фон головного екрана.",
+     "Додано автоматичний режим: святковий фон вмикається за 7 днів до свята та змінюється на повсякденний наступного дня після нього. Для Великодня дата щороку розраховується автоматично."
+    ]
+   }
+  },
+  {
+   "version": "1.7.0",
+   "changes": {
+    "ru": [
+     "В резервную копию теперь входят данные профиля: имя и аватар. Они сохраняются в JSON и ZIP и восстанавливаются при импорте.",
+     "Добавлена облачная синхронизация через системный выбор папки: выберите папку в Google Диске, OneDrive, Яндекс Диске или другом облачном хранилище и сохраняйте туда reader-diary-sync.zip.",
+     "Вторая кнопка восстанавливает книги, имя и аватар из этой облачной копии. На другом устройстве выберите ту же папку."
+    ],
+    "en": [
+     "Backup now includes profile data: name and avatar. They are saved in both JSON and ZIP and restored on import.",
+     "Cloud sync via the system folder picker added: choose a folder in Google Drive, OneDrive, Yandex Disk or another cloud drive and save reader-diary-sync.zip there.",
+     "The second button restores books, name and avatar from that cloud copy. On another device choose the same folder."
+    ],
+    "uk": [
+     "Резервна копія тепер містить дані профілю: ім'я та аватар. Вони зберігаються в JSON і ZIP та відновлюються під час імпорту.",
+     "Додано хмарну синхронізацію через системний вибір папки: виберіть папку в Google Диску, OneDrive, Яндекс Диску або іншому хмарному сховищі й зберігайте туди reader-diary-sync.zip.",
+     "Друга кнопка відновлює книги, ім'я та аватар із цієї хмарної копії. На іншому пристрої виберіть ту саму папку."
+    ]
+   }
+  },
+  {
+   "version": "1.6.2",
+   "changes": {
+    "ru": [
+     "Исправлено: обновление данных из интернета у существующей книги больше не подставляет сегодняшнюю дату начала чтения.",
+     "Даты начала и окончания сохраняются; отсутствующая дата начала остаётся пустой, пока вы не укажете её вручную или не начнёте новое чтение.",
+     "Дата окончания также не подменяется сегодняшней при обновлении прочитанной книги."
+    ],
+    "en": [
+     "Fixed: refreshing an existing book from the internet no longer replaces its start date with today's date.",
+     "Start and end dates are preserved; a missing start date stays empty until you set it manually or begin a new reading pass.",
+     "The end date is also no longer replaced with today's date when refreshing a read book."
+    ],
+    "uk": [
+     "Виправлено: оновлення даних з інтернету для наявної книги більше не підставляє сьогоднішню дату початку читання.",
+     "Дати початку й завершення зберігаються; відсутня дата початку залишається порожньою, доки ви не вкажете її вручну або не почнете нове читання.",
+     "Дата завершення також не замінюється сьогоднішньою під час оновлення прочитаної книги."
+    ]
+   }
+  },
+  {
+   "version": "1.6.1",
+   "changes": {
+    "ru": [
+     "Исправлена непонятная кнопка в режиме редактирования предпросмотра: раньше её подпись обрезалась до одной буквы.",
+     "Кнопка «Вернуться к просмотру» теперь показана отдельной широкой строкой над «Сохранить» и читается полностью."
+    ],
+    "en": [
+     "Fixed the unclear button in preview editing mode: its label used to be clipped to a single letter.",
+     "The Back to preview button now has its own full-width row above Save and is fully readable."
+    ],
+    "uk": [
+     "Виправлено незрозумілу кнопку в режимі редагування попереднього перегляду: раніше її підпис обрізався до однієї літери.",
+     "Кнопка «Повернутися до перегляду» тепер розташована окремим широким рядком над «Зберегти» й читається повністю."
+    ]
+   }
+  },
+  {
+   "version": "1.6.0",
+   "changes": {
+    "ru": [
+     "В редактировании книги появились поля «Дата начала» и «Дата окончания» чтения с выбором даты из календаря.",
+     "Дата окончания доступна для прочитанных книг; изменения дат учитываются в карточке, статистике и истории чтения.",
+     "Проверяется, что дата окончания не раньше даты начала."
+    ],
+    "en": [
+     "Book editing now includes Start date and End date fields with a calendar date picker.",
+     "The end date is available for finished books; date changes are reflected in the book card, statistics and reading history.",
+     "The end date cannot be earlier than the start date."
+    ],
+    "uk": [
+     "У редагуванні книги з'явилися поля «Дата початку» й «Дата завершення» читання з вибором дати з календаря.",
+     "Дата завершення доступна для прочитаних книг; зміни дат враховуються в картці, статистиці та історії читання.",
+     "Перевіряється, що дата завершення не раніше дати початку."
+    ]
+   }
+  },
+  {
+   "version": "1.5.1",
+   "changes": {
+    "ru": [
+     "Убрана пиктограмма с аватара профиля — теперь фото не перекрывается.",
+     "Изменить фото по-прежнему можно нажатием на аватар или по ссылке «Изменить фото»."
+    ],
+    "en": [
+     "Removed the icon overlay from the profile avatar so it no longer covers the photo.",
+     "You can still change the photo by tapping the avatar or using the Change photo link."
+    ],
+    "uk": [
+     "Прибрано піктограму з аватара профілю — тепер фото не перекривається.",
+     "Змінити фото й надалі можна натисканням на аватар або за посиланням «Змінити фото»."
+    ]
+   }
+  },
+  {
+   "version": "1.5.0",
+   "changes": {
+    "ru": [
+     "В профиле можно выбрать фото для аватара или удалить его; фото хранится локально.",
+     "Кнопка «Поделиться книгой» теперь отправляет полную информацию: авторов, серию, жанры, аннотацию, издание, формат, статус чтения, прогресс, оценку, отзыв и источник."
+    ],
+    "en": [
+     "You can choose a profile photo or remove it; the photo is stored locally.",
+     "Share a book now sends the complete information: authors, series, genres, synopsis, publication details, format, reading status, progress, rating, review and source."
+    ],
+    "uk": [
+     "У профілі можна вибрати фото для аватара або видалити його; фото зберігається локально.",
+     "Кнопка «Поділитися книгою» тепер надсилає повну інформацію: авторів, серію, жанри, анотацію, видання, формат, статус читання, прогрес, оцінку, відгук і джерело."
+    ]
+   }
+  },
+  {
+   "version": "1.4.0",
+   "changes": {
+    "ru": [
+     "Добавлена история обновлений: она открывается из «Профиль → История обновлений».",
+     "После установки новой версии приложение один раз показывает окно «Что нового».",
+     "История и окно «Что нового» доступны на русском, украинском и английском языках."
+    ],
+    "en": [
+     "Update history added: open it from Profile → Update history.",
+     "After installing a new version, the app shows a What's new dialog once.",
+     "Update history and the What's new dialog are available in Russian, Ukrainian and English."
+    ],
+    "uk": [
+     "Додано історію оновлень: її можна відкрити в «Профіль → Історія оновлень».",
+     "Після встановлення нової версії застосунок один раз показує вікно «Що нового».",
+     "Історія та вікно «Що нового» доступні російською, українською та англійською мовами."
+    ]
+   }
+  },
+  {
+   "version": "1.3.2",
+   "changes": {
+    "ru": [
+     "Плитки сводки на Главной стали кликабельными: «Всего книг», «Прочитано», «Читаю», «Планирую».",
+     "Нажатие на плитку открывает Библиотеку с соответствующим фильтром статуса."
+    ],
+    "en": [
+     "Home summary tiles are now clickable: Total books, Read, Reading, Plan to read.",
+     "Tapping a tile opens the Library filtered to that reading status."
+    ],
+    "uk": [
+     "Плитки зведення на Головній стали клікабельними.",
+     "Натискання на плитку відкриває Бібліотеку з відповідним фільтром статусу."
+    ]
+   }
+  },
+  {
+   "version": "1.3.1",
+   "changes": {
+    "ru": [
+     "Кнопка «Обновить из интернета» в книге теперь сама подставляет её название и запускает поиск.",
+     "Выбор найденной карточки открывает предпросмотр дополнения текущей книги."
+    ],
+    "en": [
+     "Update from the Internet now fills in the book title and starts the search automatically.",
+     "Choosing a found card opens an enrichment preview for the current book."
+    ],
+    "uk": [
+     "Кнопка «Оновити з інтернету» в книзі тепер сама підставляє її назву й запускає пошук.",
+     "Вибір знайденої картки відкриває попередній перегляд доповнення поточної книги."
+    ]
+   }
+  },
+  {
+   "version": "1.3.0",
+   "changes": {
+    "ru": [
+     "Добавлены источники Litmir, Litnet, RoyalLib и Flibusta.",
+     "Работают поиск, прямые ссылки, «Поделиться» и фоновая загрузка полных карточек.",
+     "Источники можно включать, отключать и менять их приоритет в настройках."
+    ],
+    "en": [
+     "Added Litmir, Litnet, RoyalLib and Flibusta sources.",
+     "Search, direct links, Share and background full-card loading are supported.",
+     "Sources can be enabled, disabled and reordered in settings."
+    ],
+    "uk": [
+     "Додано джерела Litmir, Litnet, RoyalLib і Flibusta.",
+     "Працюють пошук, прямі посилання, «Поділитися» та фонове завантаження повних карток.",
+     "Джерела можна вмикати, вимикати й змінювати їхній пріоритет у налаштуваннях."
+    ]
+   }
+  },
+  {
+   "version": "1.2.0",
+   "changes": {
+    "ru": [
+     "Исправлено переключение языка: теперь меняется весь видимый интерфейс.",
+     "Добавлены английский и украинский переводы экранов, диалогов, счётчиков и дат."
+    ],
+    "en": [
+     "Fixed language switching: the entire visible interface now changes.",
+     "Added English and Ukrainian translations for screens, dialogs, counters and dates."
+    ],
+    "uk": [
+     "Виправлено перемикання мови: тепер змінюється весь видимий інтерфейс.",
+     "Додано англійський та український переклади екранів, діалогів, лічильників і дат."
+    ]
+   }
+  },
+  {
+   "version": "1.1.0",
+   "changes": {
+    "ru": [
+     "Приложение появилось в системном меню «Поделиться».",
+     "Можно поделиться ссылкой, названием или файлом FB2/FB2.ZIP прямо из читалки."
+    ],
+    "en": [
+     "The app now appears in the system Share menu.",
+     "Share a link, title or FB2/FB2.ZIP file directly from your reading app."
+    ],
+    "uk": [
+     "Застосунок з'явився в системному меню «Поділитися».",
+     "Можна поділитися посиланням, назвою або файлом FB2/FB2.ZIP прямо з читалки."
+    ]
+   }
+  },
+  {
+   "version": "1.0.3",
+   "changes": {
+    "ru": [
+     "Поддержан импорт FB2 2.1/2.2 с тегом <book-title>.",
+     "Добавлены читаемые названия новых кодов жанров."
+    ],
+    "en": [
+     "Added FB2 2.1/2.2 import with the <book-title> tag.",
+     "Added readable names for new genre codes."
+    ],
+    "uk": [
+     "Підтримано імпорт FB2 2.1/2.2 із тегом <book-title>.",
+     "Додано читабельні назви нових кодів жанрів."
+    ]
+   }
+  },
+  {
+   "version": "1.0.2",
+   "changes": {
+    "ru": [
+     "Поиск в интернете теперь автоматически загружает полные страницы найденных книг.",
+     "Для результатов поиска загружаются аннотация, жанры, теги, серия, год и объём."
+    ],
+    "en": [
+     "Internet search now loads full pages of found books automatically.",
+     "Search results get a synopsis, genres, tags, series, year and text size."
+    ],
+    "uk": [
+     "Пошук в інтернеті тепер автоматично завантажує повні сторінки знайдених книг.",
+     "Для результатів пошуку завантажуються анотація, жанри, теги, серія, рік і обсяг."
+    ]
+   }
+  },
+  {
+   "version": "1.0.1",
+   "changes": {
+    "ru": [
+     "Заголовок «Аннотация» теперь пишется с заглавной буквы.",
+     "Кнопка «+» выровнена по центру нижней панели."
+    ],
+    "en": [
+     "The Synopsis heading now starts with a capital letter.",
+     "The + button is centered on the bottom bar."
+    ],
+    "uk": [
+     "Заголовок «Анотація» тепер починається з великої літери.",
+     "Кнопку «+» вирівняно по центру нижньої панелі."
+    ]
+   }
+  },
+  {
+   "version": "1.0.0",
+   "changes": {
+    "ru": [
+     "Первый выпуск: библиотека, карточка книги, импорт FB2, поиск в интернете, заметки, цитаты, отзывы, серии, статистика, цели, резервные копии и темы оформления."
+    ],
+    "en": [
+     "First release: library, book details, FB2 import, internet search, notes, quotes, reviews, series, stats, goals, backups and themes."
+    ],
+    "uk": [
+     "Перший випуск: бібліотека, картка книги, імпорт FB2, пошук в інтернеті, нотатки, цитати, відгуки, серії, статистика, цілі, резервні копії та теми оформлення."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+package ru.chitatelsky.dnevnik.ui.navigation
+
+object Routes {
+    const val HOME = "home"
+    const val LIBRARY = "library"
+    const val ADD = "add"
+    const val STATS = "stats"
+    const val PROFILE = "profile"
+    const val EDIT_BOOK = "edit_book"
+    const val BOOK_DETAIL = "book"
+    const val IMPORT_PREVIEW = "import_preview"
+    const val BATCH_IMPORT = "batch_import"
+    const val ONLINE_SEARCH = "online_search"
+    const val NOTES = "notes"
+    const val QUOTES = "quotes"
+    const val REVIEW = "review"
+    const val GOALS = "goals"
+    const val SERIES = "series"
+    const val SERIES_DETAIL = "series_detail"
+    const val SOURCES = "sources"
+    const val BACKUP = "backup"
+    const val UPDATE_HISTORY = "update_history"
+    const val HOME_BACKGROUND = "home_background"
+    const val PROGRESS_HISTORY = "progress_history"
+    const val METADATA_HISTORY = "metadata_history"
+}

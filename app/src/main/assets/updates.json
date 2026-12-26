@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "1.13.0",
+   "changes": {
+    "ru": [
+     "Добавлена встроенная инструкция по работе с приложением: «Профиль → О приложении → Инструкция по работе».",
+     "12 разделов: первый запуск и навигация, добавление книг и импорт FB2, поиск метаданных, библиотека, избранное, серии и авторы, карточка и прогресс чтения, заметки/цитаты/отзывы, статистика и цели, профиль и настройки, резервные копии, обновления и приватность.",
+     "Инструкция работает без интернета и доступна на русском, английском и украинском языках. Разделы раскрываются нажатием.",
+     "Инструкция также опубликована на сайте: https://shevainy2.github.io/reader-diary/guide.html."
+    ],
+    "en": [
+     "Added a built-in user guide: Profile → About → User guide.",
+     "12 sections cover first launch and navigation, adding books and FB2 import, metadata search, library, favorites, series and authors, book card and reading progress, notes/quotes/reviews, statistics and goals, profile and settings, backups, updates and privacy.",
+     "The guide works offline and is available in Russian, English and Ukrainian. Tap a section to expand it.",
+     "The guide is also published on the website: https://shevainy2.github.io/reader-diary/guide.html."
+    ],
+    "uk": [
+     "Додано вбудовану інструкцію з роботи із застосунком: «Профіль → Про застосунок → Інструкція з роботи».",
+     "12 розділів: перший запуск і навігація, додавання книг та імпорт FB2, пошук метаданих, бібліотека, обране, серії й автори, картка та прогрес читання, нотатки/цитати/відгуки, статистика й цілі, профіль і налаштування, резервні копії, оновлення й приватність.",
+     "Інструкція працює без інтернету й доступна російською, англійською та українською. Розділи розгортаються натисканням.",
+     "Інструкцію також опубліковано на сайті: https://shevainy2.github.io/reader-diary/guide.html."
+    ]
+   }
+  },
+  {
    "version": "1.12.4",
    "changes": {
     "ru": [

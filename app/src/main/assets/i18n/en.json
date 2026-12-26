@@ -627,5 +627,10 @@
  "Страница приложения": "App page",
  "Возможности, скриншоты и установка": "Features, screenshots and installation",
  "Исходный код на GitHub": "Source code on GitHub",
- "Не удалось открыть ссылку": "Could not open the link"
+ "Не удалось открыть ссылку": "Could not open the link",
+ "Инструкция": "Guide",
+ "Инструкция по работе": "User guide",
+ "Как добавить книгу, читать и делать резервные копии": "How to add books, track reading and create backups",
+ "Не удалось загрузить инструкцию.": "Could not load the guide.",
+ "МБ": "MB"
 }

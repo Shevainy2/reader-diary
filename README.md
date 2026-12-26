@@ -8,7 +8,7 @@
     <img src="https://img.shields.io/badge/Android-8.0%2B-2f6b4f?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0+">
     <a href="https://github.com/Shevainy2/reader-diary/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/Shevainy2/reader-diary/release.yml?style=for-the-badge&label=release%20build" alt="GitHub Actions: release build"></a>
   </p>
-  <p><strong><a href="https://shevainy2.github.io/reader-diary/">🌿 Открыть страницу приложения →</a></strong></p>
+  <p><strong><a href="https://shevainy2.github.io/reader-diary/">🌿 Открыть страницу приложения →</a></strong> · <a href="https://shevainy2.github.io/reader-diary/guide.html">📖 Инструкция</a></p>
 </div>
 
 <p align="center">
@@ -22,7 +22,7 @@
 Для Android 8.0 и новее. Скопируйте APK на телефон и откройте; при необходимости разрешите установку из этого источника для «Читательского дневника». Установка идёт через системный установщик Android.
 
 ```powershell
-adb install -r ReaderDiary-1.12.4.apk
+adb install -r ReaderDiary-1.13.0.apk
 ```
 
 Приложение само проверяет обновления через GitHub Releases: при выходе новой версии предложит скачать APK с прогрессом, проверит SHA-256 и подпись и откроет установщик. Ручная проверка — в «Профиль → О приложении → Проверить обновления».
@@ -110,6 +110,7 @@ adb install -r ReaderDiary-1.12.4.apk
 - В поле поиска в интернете есть кнопка очистки (крестик); поле заканчивается сразу за ней, а кнопка поиска расположена отдельно справа от поля и выровнена по нему. Во время загрузки на кнопке показывается индикатор.
 - В «Профиль → О приложении» есть кнопка «Проверить обновления»: ручная проверка GitHub Releases показывает диалог обновления либо сообщает, что установлена последняя версия, или что нет соединения.
 - В «Профиль → О приложении» также есть ссылки «Страница приложения» (открывает сайт в браузере) и «Исходный код на GitHub».
+- В «Профиль → О приложении» есть встроенная **«Инструкция по работе»**: 12 раскрывающихся разделов о добавлении книг, чтении, сериях, статистике, резервных копиях и обновлениях. Работает офлайн на русском, английском и украинском языках. Онлайн-версия: [руководство пользователя](https://shevainy2.github.io/reader-diary/guide.html), [исходный Markdown](docs/USER_GUIDE.md).
 
 ### Карточка книги, чтение и записи
 
@@ -153,7 +154,7 @@ adb install -r ReaderDiary-1.12.4.apk
 ### Автообновление через GitHub Releases
 
 - Публичный репозиторий: `https://github.com/Shevainy2/reader-diary`; приложение читает `https://github.com/Shevainy2/reader-diary/releases/latest/download/update.json` при старте и возврате на передний план (не чаще раза в 15 минут). Сетевые сбои и отсутствие релиза проверяются молча.
-- Последний опубликованный релиз: `https://github.com/Shevainy2/reader-diary/releases/latest` (v1.12.4). Публикация выполняется workflow по тегу `v*`; APK и `update.json` публикуются одним релизом как latest.
+- Последний опубликованный релиз: `https://github.com/Shevainy2/reader-diary/releases/latest` (v1.13.0). Публикация выполняется workflow по тегу `v*`; APK и `update.json` публикуются одним релизом как latest.
 - `update.json` содержит `versionCode`, `versionName`, `apkUrl`, `sha256`, `sizeBytes`, `required`, `minSupportedVersionCode` и заметки `notes` для ru/en/uk. Обновление показывается только если `versionCode` в манифесте больше установленного; `required` или текущий код ниже `minSupportedVersionCode` делают окно обязательным.
 - Окно «Доступно обновление» показывает версию, размер и описание, прогресс загрузки. APK сохраняется в `cache/updates`; до установки проверяются размер, SHA-256, package name, versionCode и подпись. Затем открывается системный установщик Android.
 - Для установки нужно один раз разрешить «Установить неизвестные приложения → Читательский дневник» (Android покажет системное подтверждение; тихая установка не используется). Если после выдачи разрешения процесс был перезапущен, уже проверенный APK берётся из кеша.
@@ -237,7 +238,7 @@ tools/                 генераторы стартовых обложек и
 
 ## Версионирование
 
-После каждой правки приложения увеличиваются `versionCode` и `versionName` в `app/build.gradle.kts`; тег `v<versionName>` запускает сборку и публикацию GitHub Release с APK и `update.json`. Изменения фиксируются в [CHANGELOG.md](CHANGELOG.md) и в `assets/updates.json` для экрана истории. Текущая версия — **1.12.4**.
+После каждой правки приложения увеличиваются `versionCode` и `versionName` в `app/build.gradle.kts`; тег `v<versionName>` запускает сборку и публикацию GitHub Release с APK и `update.json`. Изменения фиксируются в [CHANGELOG.md](CHANGELOG.md) и в `assets/updates.json` для экрана истории. Текущая версия — **1.13.0**.
 
 ## Лицензии и сторонние материалы
 

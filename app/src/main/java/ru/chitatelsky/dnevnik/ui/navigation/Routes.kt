@@ -20,6 +20,7 @@ object Routes {
     const val SOURCES = "sources"
     const val BACKUP = "backup"
     const val UPDATE_HISTORY = "update_history"
+    const val HELP = "help"
     const val HOME_BACKGROUND = "home_background"
     const val PROGRESS_HISTORY = "progress_history"
     const val METADATA_HISTORY = "metadata_history"

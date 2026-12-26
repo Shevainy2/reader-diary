@@ -38,6 +38,7 @@ import androidx.compose.material.icons.rounded.Hub
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LibraryBooks
+import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Public
@@ -107,6 +108,7 @@ fun ProfileScreen(
     onBackground: () -> Unit,
     onFavorites: () -> Unit,
     onUpdateHistory: () -> Unit,
+    onHelp: () -> Unit,
     updateViewModel: AppUpdateViewModel,
     profileViewModel: ProfileViewModel = hiltViewModel(),
 ) {
@@ -327,6 +329,13 @@ fun ProfileScreen(
             item {
                 DiaryCard(shape = RoundedCornerShape(22.dp), contentPadding = PaddingValues(horizontal = 14.dp, vertical = 3.dp)) {
                     Column {
+                        ProfileMenuRow(
+                            Icons.Rounded.MenuBook,
+                            "Инструкция по работе",
+                            "Как добавить книгу, читать и делать резервные копии",
+                            onClick = onHelp,
+                        )
+                        HorizontalDivider(color = p.divider)
                         ProfileMenuRow(
                             Icons.Rounded.Refresh,
                             "Проверить обновления",

@@ -1,0 +1,124 @@
+{
+ "subtitle": "A step-by-step guide to your reading diary",
+ "intro": "This guide works offline. Tap any section to expand it. Use the Back arrow to return.",
+ "sections": [
+  {
+   "title": "1. First launch and navigation",
+   "paragraphs": [
+    "On first launch the app shows the What's new dialog and then opens the Home screen. Four summary tiles are available: Total books, Read, Reading and Planned. Tap a tile to open the library with the matching filter.",
+    "The bottom bar contains Home, Library, the + button for adding a book, Statistics and Profile.",
+    "Home shows a Currently reading card and a strip of recently added books. Tap a book to open its card, or tap the pencil next to the progress to update the current page.",
+    "A demo shelf of 19 books is created on first launch. You can edit it or remove all books in Profile → Delete library.",
+    "Tap + in the bottom bar to open the Add book screen."
+   ],
+   "steps": []
+  },
+  {
+   "title": "2. How to add a book",
+   "paragraphs": [
+    "The Add book screen offers four ways:"
+   ],
+   "steps": [
+    "Import from FB2 file — choose an FB2 or FB2.ZIP file. Check the title, authors, series, annotation, genres and cover in the preview; tap Edit if needed, then Save.",
+    "Search online — enter a title, author, ISBN or paste a direct link. The X clears the field and the green button starts the search. Choose a card, check the data and save the book.",
+    "Add by link — the same search for a direct link to a book from a supported site.",
+    "Add manually — fill in the main fields yourself."
+   ]
+  },
+  {
+   "title": "3. FB2, FB2.ZIP and bulk import",
+   "paragraphs": [
+    "In the FB2 preview, Edit opens the book form. After changes tap Save and the book appears in your library.",
+    "For several files choose Bulk FB2 import on the Add screen. The app processes files one by one and shows overall progress and the result for each."
+   ],
+   "steps": []
+  },
+  {
+   "title": "4. Searching and updating metadata",
+   "paragraphs": [
+    "Online search uses public pages of Author.Today, Searchfloor, Litmir, Litnet, RoyalLib, Flibusta and Fantasy Worlds. If a source is unavailable, the app explains why and keeps working offline.",
+    "After choosing a result, a preview opens. If sources offer different values, pick the right option for each field. Tap Save.",
+    "To enrich an existing book, open its card → Book actions → Update from the internet. Choose a card, check the preview and tap Save. To change the cover too, choose its variant or tap Edit."
+   ],
+   "steps": []
+  },
+  {
+   "title": "5. Library: search, filters and sorting",
+   "paragraphs": [
+    "Open Library in the bottom bar. Search, filters, sorting and the cover-grid/list switch are at the top.",
+    "Tabs above the books: All, Favorites, Reading, Read, Want to read, Postponed, Unfinished. The number of books is shown in brackets.",
+    "Filters select author, genre, series, publication year, reading year, rating and format. Sorting changes the book order.",
+    "Search covers title, author, series, genre, ISBN, publisher, keywords and subtitle."
+   ],
+   "steps": []
+  },
+  {
+   "title": "6. Favorites, series and authors",
+   "paragraphs": [
+    "In a book card open Book actions and choose Add to favorites. Favorites are available in the Favorites tab in the library and in Profile → Favorite books.",
+    "In the library open Filters → Favorites only to combine favorites with other conditions.",
+    "Tap the series name in a book card to open the series page with volumes, books in the library and read marks.",
+    "Tap an author name in a book card to open the author page with all their books and statistics."
+   ],
+   "steps": []
+  },
+  {
+   "title": "7. Book card and reading progress",
+   "paragraphs": [
+    "The book card shows cover, title, authors, series and volume, genres, annotation, ISBN, language, status, progress and personal sections. Tap the cover to view it full screen.",
+    "Tap Reading progress to set the current page. Moving a book to Read sets the finishing date. You can change start and finish dates in the edit form.",
+    "Book actions include Edit, Update from the internet, Reading history, Metadata history, Add to/Remove from favorites and Delete book."
+   ],
+   "steps": []
+  },
+  {
+   "title": "8. Notes, quotes and reviews",
+   "paragraphs": [
+    "In a book card open Notes or Quotes and add an entry with text, page or chapter. Entries are stored locally and linked to the book.",
+    "In My review write a text and choose a rating from 1 to 5 stars. The rating and reading volume are included in statistics.",
+    "Deleting a book also deletes its notes, quotes and review. Make a backup first."
+   ],
+   "steps": []
+  },
+  {
+   "title": "9. Statistics and reading goals",
+   "paragraphs": [
+    "Statistics shows books and pages read for the selected year, average rating, monthly chart, genre breakdown, favorite authors and finished series.",
+    "Rereads count once per year unless you enable their separate accounting in statistics settings.",
+    "In Profile → Reading goals set book and page targets and a personal note for the year. The goals screen shows progress and a congratulation when a goal is reached."
+   ],
+   "steps": []
+  },
+  {
+   "title": "10. Profile and settings",
+   "paragraphs": [
+    "Profile lets you change your name and avatar (tap the circle or Change photo) and open favorite books, series and goals.",
+    "Appearance: system, light or dark theme; interface language (system, Russian, Ukrainian, English); home background (holiday, everyday or automatic by date).",
+    "Metadata sources: enable or disable catalogues and change their priority with arrows. A higher source is preferred when values conflict."
+   ],
+   "steps": []
+  },
+  {
+   "title": "11. Backups and moving to another device",
+   "paragraphs": [
+    "Profile → Backups and export. JSON keeps metadata, notes, quotes, reviews, history, profile and avatar but not covers. CSV is convenient for spreadsheets. ZIP is a full copy including covers.",
+    "To restore tap Import JSON or Import ZIP and choose a file. Add new adds missing books and skips duplicates; Replace library completely replaces current data after confirmation.",
+    "An import shows a progress dialog; wait for the success message and do not close the app. A backup with covers may take up to a minute.",
+    "A backup created by a newer app version will not open in an older version: a message asks you to update. Both devices should have a compatible release.",
+    "You can choose a cloud folder in the same section; the sync file is reader-diary-sync.zip. Keeping extra manual ZIP backups is the most reliable option."
+   ],
+   "steps": []
+  },
+  {
+   "title": "12. Updates, links and privacy",
+   "paragraphs": [
+    "On launch and resume the app checks the latest GitHub release. If an update exists, a dialog shows its version, size and notes. Tap Update: the APK downloads, is verified by SHA-256 and signature, then the system installer opens.",
+    "If Android asks, allow installing from this source for Reader Diary in Settings. Confirm installation in the system dialog.",
+    "To check manually go to Profile → About → Check for updates. A mandatory update cannot be postponed; an optional one can be postponed with Later.",
+    "The same section has App page and Source code on GitHub links.",
+    "All books, notes, quotes, history and settings are stored on the device. There is no sign-up, ads or personal data upload; the internet is used only for public metadata search and update checks."
+   ],
+   "steps": []
+  }
+ ]
+}

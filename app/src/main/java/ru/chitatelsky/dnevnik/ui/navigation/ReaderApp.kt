@@ -50,6 +50,7 @@ import ru.chitatelsky.dnevnik.ui.screens.BatchImportScreen
 import ru.chitatelsky.dnevnik.ui.screens.BookDetailScreen
 import ru.chitatelsky.dnevnik.ui.screens.BookEditScreen
 import ru.chitatelsky.dnevnik.ui.screens.HomeScreen
+import ru.chitatelsky.dnevnik.ui.screens.HelpScreen
 import ru.chitatelsky.dnevnik.ui.screens.HomeBackgroundScreen
 import ru.chitatelsky.dnevnik.ui.screens.ImportPreviewScreen
 import ru.chitatelsky.dnevnik.ui.screens.ImportViewModel
@@ -241,6 +242,7 @@ fun ReaderDiaryApp() {
                         onBackground = { navController.navigate(Routes.HOME_BACKGROUND) },
                         onFavorites = { libraryViewModel.showFavorites(); navigateTab(Routes.LIBRARY) },
                         onUpdateHistory = { navController.navigate(Routes.UPDATE_HISTORY) },
+                        onHelp = { navController.navigate(Routes.HELP) },
                         updateViewModel = updateViewModel,
                     )
                 }
@@ -358,6 +360,7 @@ fun ReaderDiaryApp() {
                 }
                 composable(Routes.BACKUP) { BackupScreen(onBack = { navController.popBackStack() }) }
                 composable(Routes.UPDATE_HISTORY) { UpdateHistoryScreen(onBack = { navController.popBackStack() }) }
+                composable(Routes.HELP) { HelpScreen(onBack = { navController.popBackStack() }) }
                 composable(Routes.HOME_BACKGROUND) {
                     HomeBackgroundScreen(appViewModel = appViewModel, onBack = { navController.popBackStack() })
                 }

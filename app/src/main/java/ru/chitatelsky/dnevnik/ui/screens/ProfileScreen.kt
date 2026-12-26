@@ -83,6 +83,7 @@ import ru.chitatelsky.dnevnik.data.model.AppLanguage
 import ru.chitatelsky.dnevnik.data.model.ThemeMode
 import ru.chitatelsky.dnevnik.data.prefs.AppSettings
 import ru.chitatelsky.dnevnik.ui.components.DiaryCard
+import ru.chitatelsky.dnevnik.ui.components.AppLinks
 import ru.chitatelsky.dnevnik.ui.components.DiaryChip
 import ru.chitatelsky.dnevnik.ui.components.DiaryTextField
 import ru.chitatelsky.dnevnik.ui.components.PrimaryButton
@@ -334,6 +335,24 @@ fun ProfileScreen(
                         )
                         HorizontalDivider(color = p.divider)
                         ProfileMenuRow(Icons.Rounded.History, "История обновлений", "Что нового в приложении", onClick = onUpdateHistory)
+                        HorizontalDivider(color = p.divider)
+                        ProfileMenuRow(
+                            Icons.Rounded.Public,
+                            "Страница приложения",
+                            "Возможности, скриншоты и установка",
+                            onClick = {
+                                if (!AppLinks.open(context, AppLinks.WEBSITE)) actionMessage = "Не удалось открыть ссылку"
+                            },
+                        )
+                        HorizontalDivider(color = p.divider)
+                        ProfileMenuRow(
+                            Icons.Rounded.Hub,
+                            "Исходный код на GitHub",
+                            "Shevainy2/reader-diary",
+                            onClick = {
+                                if (!AppLinks.open(context, AppLinks.GITHUB)) actionMessage = "Не удалось открыть ссылку"
+                            },
+                        )
                     }
                 }
             }

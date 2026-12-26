@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "1.12.4",
+   "changes": {
+    "ru": [
+     "В разделе «Профиль → О приложении» добавлены ссылки «Страница приложения» (shevainy2.github.io/reader-diary) и «Исходный код на GitHub».",
+     "Ссылки открываются в браузере; если на устройстве нет подходящего браузера, приложение покажет понятное сообщение."
+    ],
+    "en": [
+     "Added App page (shevainy2.github.io/reader-diary) and Source code on GitHub links to Profile → About.",
+     "Links open in the browser; if the device has no suitable browser, the app shows a clear message."
+    ],
+    "uk": [
+     "У розділі «Профіль → Про застосунок» додано посилання «Сторінка застосунку» (shevainy2.github.io/reader-diary) та «Вихідний код на GitHub».",
+     "Посилання відкриваються в браузері; якщо на пристрої немає відповідного браузера, застосунок покаже зрозуміле повідомлення."
+    ]
+   }
+  },
+  {
    "version": "1.12.3",
    "changes": {
     "ru": [

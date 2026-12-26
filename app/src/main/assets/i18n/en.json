@@ -623,5 +623,9 @@
  "Проверяем обновления…": "Checking for updates…",
  "Проверить наличие новой версии в GitHub Releases": "Check for a newer version on GitHub Releases",
  "Установлена последняя версия приложения.": "You have the latest version of the app.",
- "Не удалось проверить обновления. Проверьте подключение к интернету и повторите попытку.": "Could not check for updates. Check your internet connection and try again."
+ "Не удалось проверить обновления. Проверьте подключение к интернету и повторите попытку.": "Could not check for updates. Check your internet connection and try again.",
+ "Страница приложения": "App page",
+ "Возможности, скриншоты и установка": "Features, screenshots and installation",
+ "Исходный код на GitHub": "Source code on GitHub",
+ "Не удалось открыть ссылку": "Could not open the link"
 }

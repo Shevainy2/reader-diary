@@ -121,6 +121,7 @@ adb install -r artifacts\ReaderDiary-1.12.1-debug.apk
 ### Автообновление через GitHub Releases
 
 - Публичный репозиторий: `https://github.com/Shevainy2/reader-diary`; приложение читает `https://github.com/Shevainy2/reader-diary/releases/latest/download/update.json` при старте и возврате на передний план (не чаще раза в 15 минут). Сетевые сбои и отсутствие релиза проверяются молча.
+- Первый релиз опубликован: `https://github.com/Shevainy2/reader-diary/releases/latest` (v1.12.1). Публикация выполняется workflow по тегу `v*`; APK и `update.json` публикуются одним релизом как latest.
 - `update.json` содержит `versionCode`, `versionName`, `apkUrl`, `sha256`, `sizeBytes`, `required`, `minSupportedVersionCode` и заметки `notes` для ru/en/uk. Обновление показывается только если `versionCode` в манифесте больше установленного; `required` или текущий код ниже `minSupportedVersionCode` делают окно обязательным.
 - Окно «Доступно обновление» показывает версию, размер и описание, прогресс загрузки. APK сохраняется в `cache/updates`; до установки проверяются размер, SHA-256, package name, versionCode и подпись. Затем открывается системный установщик Android.
 - Для установки нужно один раз разрешить «Установить неизвестные приложения → Читательский дневник» (Android покажет системное подтверждение; тихая установка не используется). Если после выдачи разрешения процесс был перезапущен, уже проверенный APK берётся из кеша.

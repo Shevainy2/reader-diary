@@ -4,6 +4,7 @@
 
 - Адрес GitHub-репозитория для автообновления изменён на **Shevainy2/reader-diary**: `https://github.com/Shevainy2/reader-diary/releases/latest/download/update.json`. Обновлена подпись `BuildConfig.UPDATE_MANIFEST_URL` и документация.
 - Проверены манифест и сборка; тестовый пример URL в `AppUpdateTest` обновлён. Для перехода с 1.12.0 нужно один раз установить 1.12.1 вручную; последующие релизы из нового репозитория будут обнаруживаться автоматически. Итого 67 JVM-тестов.
+- Workflow `Publish APK release` успешно завершён (run 51871953600), опубликован Release `v1.12.1` с `ReaderDiary-1.12.1.apk` и `update.json`. Размер release APK — 23 083 055 байт, SHA-256 `2622ac2e678632b882f6b3df90190e392ed2f96159cc494ad7e6605453ed81c8`; сертификат подписи совпадает с локальной debug-сборкой. На эмуляторе установлен именно release APK из GitHub; версия 1.12.1, окно «Что нового» отображается, лишнего окна обновления нет.
 
 ## 1.12.0 — versionCode 30
 

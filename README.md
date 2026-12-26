@@ -64,6 +64,7 @@ adb install -r ReaderDiary-1.12.3.apk
 </table>
 
 Все скриншоты сняты на эмуляторе Pixel 4 API 30 (Android 11, 1080×2280).
+Дополнительно на [странице приложения](https://shevainy2.github.io/reader-diary/) показаны [проверка обновлений в профиле](docs/screenshots/08-profile-updates.png) и [онлайн-поиск с кнопкой очистки](docs/screenshots/09-online-search.png).
 
 ## Что реализовано
 

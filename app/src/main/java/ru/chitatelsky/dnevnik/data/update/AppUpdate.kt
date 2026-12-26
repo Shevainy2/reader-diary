@@ -36,7 +36,7 @@ data class AppUpdateInfo(
 
 enum class UpdateFailure { NETWORK, DOWNLOAD, CHECKSUM, INVALID_PACKAGE, WRONG_SIGNATURE, STORAGE, INSTALL_FAILED }
 
-class UpdateException(val failure: UpdateFailure) : Exception(failure.name)
+class UpdateException(val failure: UpdateFailure, cause: Throwable? = null) : Exception(failure.name, cause)
 
 private data class UpdateManifestDto(
     val versionCode: Int? = null,
@@ -61,7 +61,7 @@ internal object AppUpdateManifestParser {
         val versionName = dto.versionName?.trim()?.takeIf { it.isNotEmpty() } ?: versionCode.toString()
         val apkUrl = dto.apkUrl?.trim().orEmpty()
         val uri = runCatching { URI(apkUrl) }.getOrNull()
-        if (uri?.scheme?.lowercase() != "https" || uri.host.isNullOrBlank()) return null
+        if (uri == null || uri.scheme?.lowercase() != "https" || uri.host.isNullOrBlank()) return null
         val sha256 = dto.sha256?.trim()?.lowercase().orEmpty()
         if (!sha256Pattern.matches(sha256)) return null
         val size = dto.sizeBytes
@@ -108,7 +108,8 @@ class AppUpdater @Inject constructor(
     suspend fun download(info: AppUpdateInfo, onProgress: (Int) -> Unit): File = withContext(Dispatchers.IO) {
         val directory = File(context.cacheDir, UPDATE_DIR).apply { mkdirs() }
         val target = File(directory, "reader-diary-${info.versionCode}.apk")
-        val temporary = File(directory, "reader-diary-${info.versionCode}.apk.part")
+        // PackageManager needs an .apk suffix to inspect a downloaded archive.
+        val temporary = File(directory, "reader-diary-${info.versionCode}-download.apk")
         temporary.delete()
         try {
             val request = Request.Builder()
@@ -145,7 +146,7 @@ class AppUpdater @Inject constructor(
                 val actual = digest.digest().joinToString("") { "%02x".format(it) }
                 if (!actual.equals(info.sha256, ignoreCase = true)) throw UpdateException(UpdateFailure.CHECKSUM)
             }
-            withContext(Dispatchers.Main) { verifyDownloadedPackage(temporary, info) }
+            verifyDownloadedPackage(temporary, info)
             if (target.exists()) target.delete()
             if (!temporary.renameTo(target)) {
                 temporary.copyTo(target, overwrite = true)
@@ -159,7 +160,7 @@ class AppUpdater @Inject constructor(
             throw e
         } catch (e: IOException) {
             temporary.delete()
-            throw UpdateException(UpdateFailure.DOWNLOAD)
+            throw UpdateException(UpdateFailure.DOWNLOAD, e)
         } catch (e: SecurityException) {
             temporary.delete()
             throw UpdateException(UpdateFailure.STORAGE)
@@ -168,6 +169,25 @@ class AppUpdater @Inject constructor(
 
     fun downloadedFile(info: AppUpdateInfo): File =
         File(File(context.cacheDir, UPDATE_DIR), "reader-diary-${info.versionCode}.apk")
+
+    suspend fun cachedUpdateFile(info: AppUpdateInfo): File? = withContext(Dispatchers.IO) {
+        val file = downloadedFile(info)
+        if (!file.isFile) return@withContext null
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buffer = ByteArray(64 * 1024)
+            while (true) {
+                val read = input.read(buffer)
+                if (read < 0) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        val actual = digest.digest().joinToString("") { "%02x".format(it) }
+        if (actual.equals(info.sha256, ignoreCase = true)) file else {
+            file.delete()
+            null
+        }
+    }
 
     fun canRequestPackageInstalls(): Boolean = context.packageManager.canRequestPackageInstalls()
 

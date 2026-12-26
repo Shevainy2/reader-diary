@@ -1,6 +1,7 @@
 package ru.chitatelsky.dnevnik.ui.viewmodels
 
 import android.os.SystemClock
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -33,7 +34,7 @@ class AppUpdateViewModel @Inject constructor(
     private val _state = MutableStateFlow(AppUpdateUiState())
     val state: StateFlow<AppUpdateUiState> = _state.asStateFlow()
 
-    private var lastCheckAt = 0L
+    private var lastCheckAt: Long? = null
     private var dismissedVersion: Int? = null
     private var checkJob: Job? = null
     private var downloadJob: Job? = null
@@ -47,7 +48,7 @@ class AppUpdateViewModel @Inject constructor(
         }
         if (current.phase != AppUpdatePhase.HIDDEN) return
         val now = SystemClock.elapsedRealtime()
-        if (now - lastCheckAt < CHECK_INTERVAL_MS) return
+        if (lastCheckAt?.let { now - it < CHECK_INTERVAL_MS } == true) return
         lastCheckAt = now
         checkForUpdate()
     }
@@ -63,9 +64,18 @@ class AppUpdateViewModel @Inject constructor(
                 null
             } ?: return@launch
             if (info.versionCode == dismissedVersion) return@launch
+            val cached = try {
+                updater.cachedUpdateFile(info) != null
+            } catch (e: Throwable) {
+                false
+            }
             _state.update { current ->
                 if (current.phase == AppUpdatePhase.HIDDEN) {
-                    AppUpdateUiState(phase = AppUpdatePhase.AVAILABLE, info = info)
+                    AppUpdateUiState(
+                        phase = if (cached) AppUpdatePhase.READY else AppUpdatePhase.AVAILABLE,
+                        info = info,
+                        progress = if (cached) 100 else 0,
+                    )
                 } else current
             }
         }
@@ -105,12 +115,14 @@ class AppUpdateViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: UpdateException) {
+                Log.w("ReaderDiaryUpdate", "Update download failed: ${e.failure}", e)
                 _state.update { value ->
                     if (value.info?.versionCode == info.versionCode) {
                         value.copy(phase = AppUpdatePhase.FAILED, failure = e.failure)
                     } else value
                 }
             } catch (e: Throwable) {
+                Log.w("ReaderDiaryUpdate", "Update download failed", e)
                 _state.update { value ->
                     if (value.info?.versionCode == info.versionCode) {
                         value.copy(phase = AppUpdatePhase.FAILED, failure = UpdateFailure.DOWNLOAD)

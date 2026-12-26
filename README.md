@@ -8,10 +8,10 @@
 
 ## Быстрая установка
 
-Готовый отладочный APK: [`artifacts/ReaderDiary-1.11.5-debug.apk`](artifacts/ReaderDiary-1.11.5-debug.apk) (около 30,1 МБ). Версия: **1.11.5** (versionCode 29).
+Готовый отладочный APK: [`artifacts/ReaderDiary-1.12.0-debug.apk`](artifacts/ReaderDiary-1.12.0-debug.apk) (около 30,3 МБ). Версия: **1.12.0** (versionCode 30).
 
 ```powershell
-adb install -r artifacts\ReaderDiary-1.11.5-debug.apk
+adb install -r artifacts\ReaderDiary-1.12.0-debug.apk
 ```
 
 Или скопируйте APK на устройство Android 8.0+ и откройте его. APK подписан отладочным ключом и предназначен для установки и проверки; для публикации в магазине нужна отдельная release-подпись.
@@ -118,6 +118,15 @@ adb install -r artifacts\ReaderDiary-1.11.5-debug.apk
 - Импорт JSON/ZIP в двух режимах: добавить новые с пропуском дубликатов или заменить библиотеку (после отдельного подтверждения). Перед заменой структура проверяется; запись выполняется транзакционно. Проверено: экспорт всех трёх форматов, импорт ZIP в режиме добавления (0 новых, 21 дубликат пропущен) и полная замена (21 книга, 4 заметки, 7 цитат восстановлены).
 - WorkManager раз в сутки выполняет обслуживание: удаляет файлы обложек, на которые нет ссылок в Room, и временный кеш. Пользовательские резервные копии не затрагиваются.
 
+### Автообновление через GitHub Releases
+
+- Публичный репозиторий: `https://github.com/Shevainy/reader-diary`; приложение читает `https://github.com/Shevainy/reader-diary/releases/latest/download/update.json` при старте и возврате на передний план (не чаще раза в 15 минут). Сетевые сбои и отсутствие релиза проверяются молча.
+- `update.json` содержит `versionCode`, `versionName`, `apkUrl`, `sha256`, `sizeBytes`, `required`, `minSupportedVersionCode` и заметки `notes` для ru/en/uk. Обновление показывается только если `versionCode` в манифесте больше установленного; `required` или текущий код ниже `minSupportedVersionCode` делают окно обязательным.
+- Окно «Доступно обновление» показывает версию, размер и описание, прогресс загрузки. APK сохраняется в `cache/updates`; до установки проверяются размер, SHA-256, package name, versionCode и подпись. Затем открывается системный установщик Android.
+- Для установки нужно один раз разрешить «Установить неизвестные приложения → Читательский дневник» (Android покажет системное подтверждение; тихая установка не используется). Если после выдачи разрешения процесс был перезапущен, уже проверенный APK берётся из кеша.
+- Публикация: создать тег `v<versionName>` (например `v1.12.0`) и отправить его в GitHub; workflow `.github/workflows/release.yml` соберёт APK, сформирует `update.json` и опубликует Release как latest. Нужны секреты Actions `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Для бесшовного перехода с текущих debug-сборок в секреты можно временно положить текущий debug-keystore; для постоянной публикации лучше завести отдельный release-ключ и один раз переустановить приложение.
+- Для локальной отладочной проверки URL манифеста можно переопределить Gradle-свойством `-PreaderUpdateManifestUrl=...`; в итоговой сборке используется GitHub.
+
 ## Технологии
 
 | Компонент | Версия / использование |
@@ -171,7 +180,7 @@ app/src/main/java/ru/chitatelsky/dnevnik/
   ui/navigation/       маршруты и NavHost
   work/                WorkManager-обслуживание
 app/schemas/           экспортированная схема Room
-app/src/test/          63 JVM-теста
+app/src/test/          67 JVM-тестов
 app/src/androidTest/   2 инструментальных теста парсера на Android
 docs/                  архитектура, отчёт о проверке, скриншоты
 tools/                 генераторы стартовых обложек и FB2-фикстур
@@ -196,7 +205,7 @@ artifacts/             готовый APK
 
 ## Версионирование
 
-После каждой правки приложения увеличиваются `versionCode` и `versionName` в `app/build.gradle.kts`, пересобирается APK и обновляется его имя в `artifacts/`. Изменения фиксируются в [CHANGELOG.md](CHANGELOG.md) и в `assets/updates.json` для экрана истории. Текущая версия — **1.11.5**.
+После каждой правки приложения увеличиваются `versionCode` и `versionName` в `app/build.gradle.kts`, пересобирается APK и обновляется его имя в `artifacts/`. Изменения фиксируются в [CHANGELOG.md](CHANGELOG.md) и в `assets/updates.json` для экрана истории. Текущая версия — **1.12.0**.
 
 ## Лицензии и сторонние материалы
 

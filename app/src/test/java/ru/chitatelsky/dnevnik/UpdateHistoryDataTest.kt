@@ -23,7 +23,7 @@ class UpdateHistoryDataTest {
     @Test fun latestVersionMatchesAppVersionAndHistoryIsOrderedWithoutDuplicates() {
         val versions = versions()
         assertTrue(versions.size >= 2)
-        assertEquals("1.12.0", versions.first().get("version").asString)
+        assertEquals("1.12.1", versions.first().get("version").asString)
         assertEquals(BuildConfig.VERSION_NAME, versions.first().get("version").asString)
         assertEquals(versions.size, versions.map { it.get("version").asString }.distinct().size)
         val historyVersions = versions.map { it.get("version").asString }
@@ -49,6 +49,7 @@ class UpdateHistoryDataTest {
         assertTrue(historyVersions.contains("1.11.3"))
         assertTrue(historyVersions.contains("1.11.4"))
         assertTrue(historyVersions.contains("1.11.5"))
+        assertTrue(historyVersions.contains("1.12.0"))
     }
 
     @Test fun everyReleaseHasCompleteRussianEnglishAndUkrainianNotes() {

@@ -12,7 +12,7 @@ class AppUpdateTest {
     private fun manifest(
         versionCode: Int = 31,
         versionName: String = "1.12.1",
-        apkUrl: String = "https://github.com/Shevainy/reader-diary/releases/download/v1.12.1/ReaderDiary-1.12.1.apk",
+        apkUrl: String = "https://github.com/Shevainy2/reader-diary/releases/download/v1.12.1/ReaderDiary-1.12.1.apk",
         required: Boolean = false,
         minSupportedVersionCode: Int? = 29,
         shaValue: String = sha,

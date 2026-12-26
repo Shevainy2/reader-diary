@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "1.12.1",
+   "changes": {
+    "ru": [
+     "Адрес GitHub-репозитория для автообновления изменён на Shevainy2/reader-diary. Приложение проверяет https://github.com/Shevainy2/reader-diary/releases/latest/download/update.json.",
+     "Для перехода с 1.12.0 установите 1.12.1 вручную один раз; дальнейшие версии из нового репозитория будут предлагаться автоматически."
+    ],
+    "en": [
+     "The GitHub repository used for app updates is now Shevainy2/reader-diary. The app checks https://github.com/Shevainy2/reader-diary/releases/latest/download/update.json.",
+     "When moving from 1.12.0, install 1.12.1 manually once; later releases from the new repository will be offered automatically."
+    ],
+    "uk": [
+     "Адресу GitHub-репозиторію для автооновлення змінено на Shevainy2/reader-diary. Застосунок перевіряє https://github.com/Shevainy2/reader-diary/releases/latest/download/update.json.",
+     "Для переходу з 1.12.0 встановіть 1.12.1 вручну один раз; наступні версії з нового репозиторію пропонуватимуться автоматично."
+    ]
+   }
+  },
+  {
    "version": "1.12.0",
    "changes": {
     "ru": [

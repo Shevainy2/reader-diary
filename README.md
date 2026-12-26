@@ -8,10 +8,10 @@
 
 ## Быстрая установка
 
-Готовый отладочный APK: [`artifacts/ReaderDiary-1.12.0-debug.apk`](artifacts/ReaderDiary-1.12.0-debug.apk) (около 30,3 МБ). Версия: **1.12.0** (versionCode 30).
+Готовый отладочный APK: [`artifacts/ReaderDiary-1.12.1-debug.apk`](artifacts/ReaderDiary-1.12.1-debug.apk) (около 30,1 МБ). Версия: **1.12.1** (versionCode 31).
 
 ```powershell
-adb install -r artifacts\ReaderDiary-1.12.0-debug.apk
+adb install -r artifacts\ReaderDiary-1.12.1-debug.apk
 ```
 
 Или скопируйте APK на устройство Android 8.0+ и откройте его. APK подписан отладочным ключом и предназначен для установки и проверки; для публикации в магазине нужна отдельная release-подпись.
@@ -120,7 +120,7 @@ adb install -r artifacts\ReaderDiary-1.12.0-debug.apk
 
 ### Автообновление через GitHub Releases
 
-- Публичный репозиторий: `https://github.com/Shevainy/reader-diary`; приложение читает `https://github.com/Shevainy/reader-diary/releases/latest/download/update.json` при старте и возврате на передний план (не чаще раза в 15 минут). Сетевые сбои и отсутствие релиза проверяются молча.
+- Публичный репозиторий: `https://github.com/Shevainy2/reader-diary`; приложение читает `https://github.com/Shevainy2/reader-diary/releases/latest/download/update.json` при старте и возврате на передний план (не чаще раза в 15 минут). Сетевые сбои и отсутствие релиза проверяются молча.
 - `update.json` содержит `versionCode`, `versionName`, `apkUrl`, `sha256`, `sizeBytes`, `required`, `minSupportedVersionCode` и заметки `notes` для ru/en/uk. Обновление показывается только если `versionCode` в манифесте больше установленного; `required` или текущий код ниже `minSupportedVersionCode` делают окно обязательным.
 - Окно «Доступно обновление» показывает версию, размер и описание, прогресс загрузки. APK сохраняется в `cache/updates`; до установки проверяются размер, SHA-256, package name, versionCode и подпись. Затем открывается системный установщик Android.
 - Для установки нужно один раз разрешить «Установить неизвестные приложения → Читательский дневник» (Android покажет системное подтверждение; тихая установка не используется). Если после выдачи разрешения процесс был перезапущен, уже проверенный APK берётся из кеша.
@@ -205,7 +205,7 @@ artifacts/             готовый APK
 
 ## Версионирование
 
-После каждой правки приложения увеличиваются `versionCode` и `versionName` в `app/build.gradle.kts`, пересобирается APK и обновляется его имя в `artifacts/`. Изменения фиксируются в [CHANGELOG.md](CHANGELOG.md) и в `assets/updates.json` для экрана истории. Текущая версия — **1.12.0**.
+После каждой правки приложения увеличиваются `versionCode` и `versionName` в `app/build.gradle.kts`, пересобирается APK и обновляется его имя в `artifacts/`. Изменения фиксируются в [CHANGELOG.md](CHANGELOG.md) и в `assets/updates.json` для экрана истории. Текущая версия — **1.12.1**.
 
 ## Лицензии и сторонние материалы
 

@@ -1,5 +1,10 @@
 # История версий
 
+## 1.12.1 — versionCode 31
+
+- Адрес GitHub-репозитория для автообновления изменён на **Shevainy2/reader-diary**: `https://github.com/Shevainy2/reader-diary/releases/latest/download/update.json`. Обновлена подпись `BuildConfig.UPDATE_MANIFEST_URL` и документация.
+- Проверены манифест и сборка; тестовый пример URL в `AppUpdateTest` обновлён. Для перехода с 1.12.0 нужно один раз установить 1.12.1 вручную; последующие релизы из нового репозитория будут обнаруживаться автоматически. Итого 67 JVM-тестов.
+
 ## 1.12.0 — versionCode 30
 
 - Добавлено автообновление через **GitHub Releases** (`https://github.com/Shevainy/reader-diary`). При старте и возврате в приложение (не чаще раза в 15 минут) оно читает `https://github.com/Shevainy/reader-diary/releases/latest/download/update.json`. Ошибка сети/отсутствие релиза не показывают пользователю ошибку и не мешают работе.

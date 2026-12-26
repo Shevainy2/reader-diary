@@ -9,15 +9,15 @@ android {
     namespace = "ru.chitatelsky.dnevnik"
     compileSdk = 35
     val updateManifestUrl = (project.findProperty("readerUpdateManifestUrl") as String?)
-        ?: "https://github.com/Shevainy/reader-diary/releases/latest/download/update.json"
+        ?: "https://github.com/Shevainy2/reader-diary/releases/latest/download/update.json"
     val releaseKeystorePath = System.getenv("READER_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
 
     defaultConfig {
         applicationId = "ru.chitatelsky.dnevnik"
         minSdk = 26
         targetSdk = 35
-        versionCode = 30
-        versionName = "1.12.0"
+        versionCode = 31
+        versionName = "1.12.1"
         buildConfigField("String", "UPDATE_MANIFEST_URL", "\"$updateManifestUrl\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
